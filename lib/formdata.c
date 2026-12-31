@@ -396,6 +396,8 @@ static CURLFORMcode formadd(struct curl_httppost **httppost,
     case CURLFORM_COPYCONTENTS:
       if(Curl_bufref_ptr(&curr->value))
         retval = CURL_FORMADD_OPTION_TWICE;
+      else if(curr->flags & HTTPPOST_FILENAME)
+        retval = CURL_FORMADD_INCOMPLETE;
       else {
         avalue = form_ptr_arg(char *);
         if(avalue)
